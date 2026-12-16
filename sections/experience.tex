@@ -3,33 +3,47 @@
 \resumeSubheading
   {ThinkTron Ltd.}{Siyuan St, Zhongzheng District, Taipei City, Taiwan}
   {AI Software Engineer}{May 2025 - Present}
+% Every figure below was checked against project records in December 2026. Do not
+% add a number, or a bracketed placeholder for one, without a source: this file
+% once published literal placeholders to the live PDF. Internal product and
+% client names stay out, comments included, because this repository is public.
 \resumeItemListStart
   \resumeItem{Project: Satellite Imagery AI Automatic Identification System}{
     \resumeNestedListStart
-      \item Oriented Object Detection: Applied \textbf{YOLOv11-OBB} to perform \textbf{oriented bounding box detection}, capturing the heading of aircraft, ships, and vehicles.
-      \item Small Object Enhancement: Integrated \textbf{Slicing Aided Hyper Inference (SAHI)} to slice remote sensing images and fan the tiles across \textbf{KServe} replicas, lifting small-target recall from [X]\% to [Y]\%. Added a Super-Resolution stage ahead of detection to improve subsequent detection and annotation quality.
-      \item GPU Performance Optimization: Compiled \textbf{TensorRT} engines with FP16 quantization and layer fusion, cutting inference to [X] ms/image ([N]x versus FP32).
-      \item AI Serving \& Deployment (Kubeflow Ecosystem): Ran multi-GPU distributed training with \textbf{Kubeflow Trainer} (PyTorchJob, \textbf{Distributed Data Parallel}), promoted checkpoints through the \textbf{Kubeflow Model Registry}, and orchestrated train-to-deploy as \textbf{Kubeflow Pipelines}. Served models as \textbf{KServe} InferenceServices on NVIDIA Triton behind an nginx ingress with \textbf{Envoy} as the Knative data plane, autoscaled on concurrency with scale-to-zero to release idle GPUs.
-      \item Experiment Management: Used \textbf{MLflow} to track model versions, hyperparameters, and performance metrics.
-      \item Parallel Processing: Automated data workflows with \textbf{Pathway}'s incremental streaming engine, sharding large aerial images across parallel workers (Pansharpening, COG generation, PostGIS Raster writing, GeoServer publishing).
-      \item Resource Management: Integrated GDAL to build partition indexes at each stage and relied on Pathway's backpressure-aware scheduler to optimize CPU/IO allocation.
+      \item Oriented Object Detection: Trained \textbf{YOLO26x-OBB} to detect aircraft, ships, and vehicles in 0.3 m imagery, reaching recall of \textbf{0.92 or higher} for every class (precision 0.64 to 0.91) on a 106-image validation set.
+      \item Data-Centric Training: Traced missed vehicles to unlabelled training objects rather than the model; completing the labels raised vehicle recall from \textbf{0.11 to 0.90}. Ablated super-resolution, found no gain, and shipped without it.
+      \item Inference Optimization: Sliced scenes with \textbf{SAHI} and rewrote rotated-box NMS and tile merging, raising end-to-end throughput \textbf{5x, from 593 to 3,067 km\textsuperscript{2}/h}, on the same GPU with the same detections.
+      \item MLOps Platform: Built a \textbf{Go} gRPC/REST control plane for training (\textbf{Kubeflow Pipelines}, \textbf{Kubeflow Trainer}), versioning (\textbf{Model Registry}), and serving on autoscaled \textbf{KServe} with NVIDIA Triton.
+      \item Imagery Processing: Automated large aerial image workflows with \textbf{Pathway} and GDAL (pansharpening, COG generation, PostGIS Raster writing, GeoServer publishing).
+    \resumeNestedListEnd
+  }
+
+  \resumeItem{Platform: Kubeflow Pipelines Ecosystem}{
+    \resumeNestedListStart
+      \item Lead developer of in-house tooling on \textbf{Kubeflow Pipelines}: a \textbf{React/TypeScript} visual editor and \textbf{Go} services that build, version, and schedule data and ML pipelines alongside \textbf{Kubeflow Trainer}, \textbf{KServe}, and \textbf{Kueue}.
+      \item A weather ingestion pipeline running every 5 minutes completed \textbf{all 1,728 scheduled runs} over six days.
+    \resumeNestedListEnd
+  }
+
+  \resumeItem{Project: Municipal Emergency Data Platform}{
+    \resumeNestedListStart
+      \item Data Pipelines: Built ETL on \textbf{Pathway} and \textbf{Luigi} that loads \textbf{30+ sources} (SQL Server, Sybase, REST) into PostgreSQL on schedules from one minute to daily, with de-identification and staleness alerts.
+      \item Data API: Led the port of a legacy Java/Spring API to \textbf{Go} and \textbf{gRPC-Gateway}, serving \textbf{19 services over 18 PostgreSQL databases} while keeping existing client URLs.
     \resumeNestedListEnd
   }
 
   \resumeItem{Platform: On-Premise Camera Edge Inference Appliance}{
     \resumeNestedListStart
-      \item Edge Runtime: Built a reusable on-premise inference appliance on \textbf{NVIDIA Jetson Orin Nano}, running [N] live camera feeds at [X] FPS through whichever vision model a deployment calls for, entirely on device.
-      \item Device-Side Optimization: Exported models through \textbf{ONNX} with dynamic input shapes and compiled \textbf{TensorRT} engines on the target board using FP16 precision and layer fusion, sized to the Orin's unified memory budget.
-      \item Monocular Depth Estimation: Benchmarked \textbf{MiDaS} against \textbf{Depth Anything V2} for depth quality and on-device latency, and shipped \textbf{Depth Anything V2} as the depth backbone behind a common runtime interface.
-      \item Model Delivery: Promoted checkpoints from the \textbf{Kubeflow Model Registry} into versioned per-device TensorRT engines, so one trained artifact serves both \textbf{KServe} in-cluster and the edge fleet.
+      \item Built a reusable appliance on \textbf{NVIDIA Jetson Orin Nano} that runs live camera feeds through a deployment's chosen vision model on device, using \textbf{ONNX} exports and FP16 \textbf{TensorRT} engines compiled on the board.
+      \item Benchmarked \textbf{MiDaS} against \textbf{Depth Anything V2} for depth quality and latency, and shipped Depth Anything V2.
     \resumeNestedListEnd
   }
 
-  \resumeItem{Platform: Secure CI/CD Delivery (DevSecOps)}{
+  \resumeItem{Platform: Kubernetes, Storage, and Secure CI/CD (DevSecOps)}{
     \resumeNestedListStart
-      \item Delivery Pipeline: Built Docker images on self-hosted \textbf{GitLab} Runners, pushed them to \textbf{Harbor}, and released to Kubernetes as \textbf{Helm} umbrella charts versioning the full stack as one release.
-      \item Security Gates: \textbf{Trivy} scanned on push and Harbor's prevent-vulnerable-images-from-running policy blocked flagged tags from Kubernetes; \textbf{OWASP ZAP} ran DAST across the FastAPI/gRPC gateway and \textbf{CycloneDX} SBOMs fed \textbf{Dependency-Track}.
-      \item Team Visibility: Tracked \textbf{GitLab CI/CD} builds, scans, DAST, CVEs, and Harbor pulls in Microsoft Teams.
+      \item CI/CD Catalog: Main author of the company's \textbf{GitLab CI/CD} components (Python, Go, Node, Helm, Kubeflow), used by \textbf{70 repositories}, with \textbf{Trivy}, \textbf{Harbor}, \textbf{OWASP ZAP}, and \textbf{CycloneDX}/\textbf{Dependency-Track} security gates.
+      \item Cluster Platform: Run the Rancher-managed k3s platform as versioned \textbf{Helm} releases: Kubeflow, MLflow, Kueue, GPU Operator, PostgreSQL, Redis, RabbitMQ, InfluxDB, and Grafana.
+      \item File Gateway: Co-developed a \textbf{Go} service that puts SMB, SFTP, WebDAV, and S3 storage behind one gRPC interface, with access control, audit records, and resumable uploads.
     \resumeNestedListEnd
   }
 \resumeItemListEnd
@@ -40,23 +54,14 @@
 \resumeItemListStart
   \resumeItem{Project: Insurance AI}{
     \resumeNestedListStart
-      \item Image Preprocessing: Enhanced document clarity with \textbf{OpenCV} and applied \textbf{Non-Maximum Suppression (NMS)} to mitigate stamp occlusion, improving downstream text detection accuracy.
-      \item \textbf{OCR Engine Development:}
-        \resumeNestedListStart
-          % Names the framework as well as the models: PaddlePaddle was listed in
-          % skills.tex but evidenced in no section, which is the gap an
-          % interviewer finds first.
-          \item \textbf{Text Detection:} Built the detector on the \textbf{PaddleOCR} library over the \textbf{PaddlePaddle} framework, fine-tuning \textbf{ICDAR benchmark models (DBNet, EAST)} for text localization and evaluating on \textbf{Recall, Precision, and F1-score}.
-          \item \textbf{Text Recognition:} Integrated \textbf{CRNN, SVTR, and TROCR} models for character transcription, leveraging open data from \textbf{ESUN.AI}. Validated model performance using \textbf{Character Error Rate (CER)}.
-          \item \textbf{Data Augmentation:} Used \textbf{Text Renderer} (an OCR generator tool) to programmatically generate a large-scale synthetic training dataset, improving generalization across varied document fonts and formats.
-        \resumeNestedListEnd
+      \item Image Preprocessing: Enhanced document clarity with \textbf{OpenCV} and applied \textbf{Non-Maximum Suppression (NMS)} to mitigate stamp occlusion, improving text detection.
+      % Names the framework as well as the models: PaddlePaddle is listed in
+      % skills.tex, and an interviewer looks for where it was used.
+      \item Text Detection: Fine-tuned \textbf{DBNet and EAST} with \textbf{PaddleOCR} on \textbf{PaddlePaddle}, evaluated on recall, precision, and F1.
+      \item Text Recognition: Integrated \textbf{CRNN, SVTR, and TrOCR} using open data from \textbf{ESUN.AI}, validated by Character Error Rate (CER), and generated a large synthetic training set with \textbf{Text Renderer}.
+      \item Document Intelligence: Added \textbf{layout-aware embeddings} to the LLM pipeline with \textbf{LayoutXLM} (\textbf{PaddleNLP}), and applied the \textbf{TAIDE} encoder for Traditional Chinese, cutting character segmentation errors by 45\%.
+      \item LLM Fine-Tuning: Tuned \textbf{Llama 2.0} for entity extraction with \textbf{DPO} and \textbf{LoRA} (\textbf{PEFT}), reaching 3x faster inference at 92\% accuracy; deployed with \textbf{llama.cpp}.
       \item Designed microservices on Kubernetes, with Grafana for model performance metrics and Kibana for log analysis.
-      \item \textbf{Natural Language Processing (NLP) \& Document Intelligence:}
-        \resumeNestedListStart
-          \item Enhanced the LLM's OCR capabilities by integrating \textbf{layout-aware embedding} techniques with \textbf{LayoutXLM}, built on the \textbf{PaddleNLP} library over the \textbf{PaddlePaddle} framework.
-          \item Applied the \textbf{TAIDE} encoder for Traditional Chinese, cutting character segmentation errors by 45\%; fine-tuned \textbf{Llama 2.0} for entity extraction with \textbf{DPO} and \textbf{LoRA} (\textbf{PEFT}), reaching 3x faster inference at 92\% accuracy.
-          \item Optimized and deployed the fine-tuned model for inference using \textbf{llama.cpp}.
-        \resumeNestedListEnd
     \resumeNestedListEnd
   }
 \resumeItemListEnd
@@ -77,8 +82,7 @@
 
   \resumeItem{Project: Fleet Management System}{
     \resumeNestedListStart
-      \item Built a high-throughput event-driven platform on Apache Kafka for real-time data feeds of 10,000+ devices.
-      \item Used Java Socket.IO for bi-directional communication between server and devices.
+      \item Built an event-driven platform on Apache Kafka and Java Socket.IO for real-time, two-way data feeds of 10,000+ devices.
       \item Optimized large-scale insert paths to 10,000 inserts/sec, a 5x improvement, across SQL and NoSQL stores.
     \resumeNestedListEnd
   }

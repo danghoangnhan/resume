@@ -9,7 +9,7 @@
 %
 % Rows are ordered so the specialism leads. Every tool named here is evidenced
 % in sections/experience.tex, sections/projects.tex or sections/opensource.tex,
-% with three exceptions -- GCP, Rancher and InfluxDB -- each flagged at its row.
+% with three exceptions -- GCP, nginx and Envoy -- flagged at the DevOps row.
 % Keep that list accurate: it is the difference between a skills block a reader
 % can spot-check and one they have to take on faith.
 %
@@ -19,21 +19,21 @@
 % another point shaved off here.
 \resumeSubHeadingListStart
   \small
-  \item{\textbf{Deep Learning}{: PyTorch, TensorFlow, PaddlePaddle, ONNX, OpenCV, LoRA/PEFT, DPO}}
+  \item{\textbf{Deep Learning}{: PyTorch, TensorFlow, PaddlePaddle, ONNX, OpenCV, LoRA/PEFT, DPO, RAG, Gemini}}
   \vspace{-10pt}
-  \item{\textbf{Inference/Edge}{: TensorRT, CUDA, NVIDIA Triton, NVIDIA Jetson, llama.cpp}}
+  \item{\textbf{Inference/Edge}{: TensorRT, ONNX Runtime, CUDA, NVIDIA Triton, NVIDIA Jetson, llama.cpp}}
   \vspace{-10pt}
-  \item{\textbf{MLOps}{: Kubeflow Pipelines, Kubeflow Trainer, KServe, Model Registry, MLflow, Knative}}
+  \item{\textbf{MLOps}{: Kubeflow Pipelines, Kubeflow Trainer, KServe, Model Registry, MLflow, Knative, Kueue}}
   \vspace{-10pt}
-  \item{\textbf{Programming Language}{: Python, C++, Java, Go, Rust}}
+  \item{\textbf{Programming Language}{: Python, Go, Rust, TypeScript, C++, Java}}
   \vspace{-10pt}
-  \item{\textbf{Backend}{: FastAPI, gRPC-Gateway, Spring}}
+  \item{\textbf{Backend/Web}{: FastAPI, gRPC, gRPC-Gateway, Spring, React}}
   \vspace{-10pt}
-  % GCP and Rancher are both retained pending your call. Every environment
-  % described in experience.tex is on-premise, so nothing in this document
-  % evidences GCP; Rancher is named in no section at all. An interviewer who
-  % works down this row will ask about them, so either add a bullet that shows
-  % where they were used or drop them.
+  % GCP is retained pending your call. Every environment described in
+  % experience.tex is on-premise, so nothing in this document evidences it. An
+  % interviewer who works down this row will ask, so either add a bullet that
+  % shows where it was used or drop it. nginx and Envoy lost their mention when
+  % the December 2026 rewrite shortened the serving bullet.
   \item{\textbf{DevOps}{: Docker, Kubernetes, Helm, kubectl, Rancher, GitLab CI/Runner, nginx, Envoy, GCP}}
   \vspace{-10pt}
   \item{\textbf{Security}{: Trivy, OWASP ZAP, Dependency-Track, Harbor, CycloneDX}}
@@ -45,12 +45,9 @@
   % Microsoft SQL Server is added here because opensource.tex evidences it: the
   % merged pw.io.mssql connector is a pure-Rust TDS implementation. It was the
   % one store named in this document that the skills block never claimed.
-  %
-  % InfluxDB is the exception on this row -- no section mentions it, same
-  % caveat as GCP and Rancher below.
   \item{\textbf{Database}{: PostgreSQL, GDAL/PostGIS, Microsoft SQL Server, MongoDB, Redis, InfluxDB, GeoServer}}
   \vspace{-10pt}
-  \item{\textbf{Message Queue/Streaming}{: Kafka, RabbitMQ, Pathway}}
+  \item{\textbf{Message Queue/Streaming}{: Kafka, RabbitMQ, Pathway, Luigi}}
   \vspace{-10pt}
   \item{\textbf{Architecture}{: SOLID, Dependency Injection, Event-Driven Architecture, Design Patterns, Multithreaded Programming}}
 \resumeSubHeadingListEnd
