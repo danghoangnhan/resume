@@ -29,13 +29,10 @@
     \resumeNestedListStart
       \item Data Pipelines: Built ETL on \textbf{Pathway} and \textbf{Luigi} that loads \textbf{30+ sources} (SQL Server, Sybase, REST) into PostgreSQL on schedules from one minute to daily, with de-identification and staleness alerts.
       \item Data API: Led the port of a legacy Java/Spring API to \textbf{Go} and \textbf{gRPC-Gateway}, serving \textbf{19 services over 18 PostgreSQL databases} while keeping existing client URLs.
-    \resumeNestedListEnd
-  }
-
-  \resumeItem{Platform: On-Premise Camera Edge Inference Appliance}{
-    \resumeNestedListStart
-      \item Built a reusable appliance on \textbf{NVIDIA Jetson Orin Nano} that runs live camera feeds through a deployment's chosen vision model on device, using \textbf{ONNX} exports and FP16 \textbf{TensorRT} engines compiled on the board.
-      \item Benchmarked \textbf{MiDaS} against \textbf{Depth Anything V2} for depth quality and latency, and shipped Depth Anything V2.
+      % Worded as design work and lab results on purpose. Do not upgrade the verbs
+      % or add recovery-time figures without a source.
+      \item High Availability: Designed two-site failover with redundant \textbf{nginx} proxies, synchronous \textbf{PostgreSQL} replication under \textbf{pg\_auto\_failover}, and \textbf{pgBackRest} point-in-time recovery with scripted restore tests.
+      \item Object Storage: Built and lab-tested a three-node \textbf{SeaweedFS} cluster with one-node-at-a-time \textbf{GitLab CI/CD} deploys; stopping the leader node lost \textbf{no files} and paused writes for about \textbf{17 seconds}.
     \resumeNestedListEnd
   }
 
@@ -44,6 +41,13 @@
       \item CI/CD Catalog: Main author of the company's \textbf{GitLab CI/CD} components (Python, Go, Node, Helm, Kubeflow), used by \textbf{70 repositories}, with \textbf{Trivy}, \textbf{Harbor}, \textbf{OWASP ZAP}, and \textbf{CycloneDX}/\textbf{Dependency-Track} security gates.
       \item Cluster Platform: Run the Rancher-managed k3s platform as versioned \textbf{Helm} releases: Kubeflow, MLflow, Kueue, GPU Operator, PostgreSQL, Redis, RabbitMQ, InfluxDB, and Grafana.
       \item File Gateway: Co-developed a \textbf{Go} service that puts SMB, SFTP, WebDAV, and S3 storage behind one gRPC interface, with access control, audit records, and resumable uploads.
+    \resumeNestedListEnd
+  }
+
+  \resumeItem{Platform: On-Premise Camera Edge Inference Appliance}{
+    \resumeNestedListStart
+      \item Built a reusable appliance on \textbf{NVIDIA Jetson Orin Nano} that runs live camera feeds through a deployment's chosen vision model on device, using \textbf{ONNX} exports and FP16 \textbf{TensorRT} engines compiled on the board.
+      \item Benchmarked \textbf{MiDaS} against \textbf{Depth Anything V2} for depth quality and latency, and shipped Depth Anything V2.
     \resumeNestedListEnd
   }
 \resumeItemListEnd
